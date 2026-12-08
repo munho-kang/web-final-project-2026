@@ -29,3 +29,9 @@ const heroSwiper = new Swiper('.hero', {
     prevEl: '.swiper-button-prev',
   },
 });
+
+// ===== 스크롤 등장 애니메이션 (AOS) =====
+AOS.init({
+  duration: 800,
+  once: true,
+});
