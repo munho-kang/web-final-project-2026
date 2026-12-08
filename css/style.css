@@ -88,9 +88,12 @@ body {
 }
 
 .logo {
-  font-size: 24px;
+  padding: 2px 12px;
+  border-radius: 8px;
+  background-color: var(--main);
+  color: #222222;
+  font-size: 22px;
   font-weight: 800;
-  background: linear-gradient(transparent 60%, var(--main) 60%);
 }
 
 .gnb-list {
