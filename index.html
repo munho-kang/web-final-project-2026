@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="용돈문구 - 중·고등학생 용돈으로 다 살 수 있는 값싼 문구 쇼핑몰. 1천 원, 3천 원, 5천 원 이하 가격대별로 문구를 찾아보세요.">
   <title>용돈문구 | 용돈으로 다 살 수 있는 문구점</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -24,22 +25,27 @@
 
   <main>
     <!-- ① 히어로: 이번 주 특가 배너 -->
-    <section class="hero" aria-label="이번 주 특가">
-      <div class="hero-slide">
-        <p class="hero-label">이번 주 특가</p>
-        <h2 class="hero-title">천 원의 행복</h2>
-        <p class="hero-text">천 원 한 장으로 고르는 젤펜·지우개·미니 자</p>
+    <section class="hero swiper" aria-label="이번 주 특가">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide hero-slide slide-yellow">
+          <p class="hero-label">이번 주 특가</p>
+          <h2 class="hero-title">천 원의 행복</h2>
+          <p class="hero-text">천 원 한 장으로 고르는 젤펜·지우개·미니 자</p>
+        </div>
+        <div class="swiper-slide hero-slide slide-pink">
+          <p class="hero-label">기간 한정</p>
+          <h2 class="hero-title">시험기간 특가</h2>
+          <p class="hero-text">형광펜·포스트잇 묶음 최대 30% 할인</p>
+        </div>
+        <div class="swiper-slide hero-slide slide-mint">
+          <p class="hero-label">새학기 준비</p>
+          <h2 class="hero-title">5천 원으로 새학기 끝</h2>
+          <p class="hero-text">노트·필통·샤프를 한 번에</p>
+        </div>
       </div>
-      <div class="hero-slide">
-        <p class="hero-label">기간 한정</p>
-        <h2 class="hero-title">시험기간 특가</h2>
-        <p class="hero-text">형광펜·포스트잇 묶음 최대 30% 할인</p>
-      </div>
-      <div class="hero-slide">
-        <p class="hero-label">새학기 준비</p>
-        <h2 class="hero-title">5천 원으로 새학기 끝</h2>
-        <p class="hero-text">노트·필통·샤프를 한 번에</p>
-      </div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
     </section>
 
     <!-- ② 용돈별 쇼핑: 가격대 탭 + 카드 그리드 -->
@@ -132,6 +138,7 @@
     <p class="copyright">© 2026 용돈문구. 이 사이트는 수업용 가상 브랜드입니다.</p>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

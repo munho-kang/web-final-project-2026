@@ -12,3 +12,20 @@ tabButtons.forEach((button, index) => {
     productLists[index].classList.add('active');
   });
 });
+
+// ===== 히어로 슬라이드 (Swiper) =====
+const heroSwiper = new Swiper('.hero', {
+  loop: true,
+  autoplay: {
+    delay: 3000,
+    disableOnInteraction: false,
+  },
+  pagination: {
+    el: '.swiper-pagination',
+    clickable: true,
+  },
+  navigation: {
+    nextEl: '.swiper-button-next',
+    prevEl: '.swiper-button-prev',
+  },
+});
