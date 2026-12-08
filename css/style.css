@@ -134,3 +134,193 @@ body {
 .copyright {
   margin-top: 8px;
 }
+
+/* ===== 6. 섹션 공통 ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+.shop,
+.best,
+.set,
+.review {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 20px;
+  scroll-margin-top: 70px;
+}
+
+.section-title {
+  margin-bottom: 12px;
+  font-size: 30px;
+  text-align: center;
+}
+
+.section-desc {
+  margin-bottom: 32px;
+  text-align: center;
+  color: var(--sub);
+}
+
+/* ===== 7. 용돈별 쇼핑 (탭 + 카드 그리드) ===== */
+.tab-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.tab-btn {
+  padding: 10px 24px;
+  border: 2px solid var(--main);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.tab-btn.active {
+  background-color: var(--main);
+  color: #222222;
+}
+
+.product-list {
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.product-list.active {
+  display: grid;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 160px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background-color: var(--card);
+  text-align: left;
+  transition: transform 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+}
+
+.product-name {
+  font-weight: 600;
+}
+
+.product-card .price {
+  font-size: 24px;
+}
+
+/* ===== 8. 베스트 TOP 5 (순위 리스트) ===== */
+.best-list {
+  max-width: 640px;
+  margin: 32px auto 0;
+  counter-reset: rank;
+}
+
+.best-list li {
+  display: flex;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px dashed var(--line);
+  counter-increment: rank;
+}
+
+.best-list li::before {
+  content: counter(rank);
+  width: 40px;
+  height: 40px;
+  margin-right: 16px;
+  border-radius: 50%;
+  background-color: var(--line);
+  font-weight: 800;
+  line-height: 40px;
+  text-align: center;
+}
+
+.best-list li:nth-child(-n+3)::before {
+  background-color: var(--main);
+  color: #222222;
+}
+
+.best-name {
+  flex: 1;
+  font-size: 18px;
+}
+
+/* ===== 9. 용돈 세트 추천 (지그재그) ===== */
+.set-item {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  margin-top: 48px;
+}
+
+.set-item:nth-of-type(even) {
+  flex-direction: row-reverse;
+}
+
+.set-img {
+  width: 50%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+.set-title {
+  margin-bottom: 12px;
+  font-size: 24px;
+}
+
+.set-desc {
+  margin-bottom: 16px;
+  color: var(--sub);
+}
+
+.set-text .price {
+  font-size: 28px;
+}
+
+/* ===== 10. 학생 후기 (말풍선) ===== */
+.review-list {
+  display: flex;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.review-item {
+  flex: 1;
+}
+
+.review-text {
+  position: relative;
+  margin-bottom: 20px;
+  padding: 24px;
+  border-radius: 20px;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.review-text::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 32px;
+  border-top: 12px solid var(--card);
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+}
+
+.review-name {
+  padding-left: 24px;
+  font-size: 14px;
+  color: var(--sub);
+}
