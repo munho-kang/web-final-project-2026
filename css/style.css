@@ -4,12 +4,18 @@
   --text: #222222;
   --main: #FFC93C;
   --point: #FF6B6B;
+  --card: #FFFFFF;
+  --line: #EFE6CC;
+  --sub: #666666;
 }
 
 body.dark {
   --bg: #1E1E1E;
   --text: #F2F2F2;
   --point: #FF8A8A;
+  --card: #2A2A2A;
+  --line: #3A3A3A;
+  --sub: #BBBBBB;
 }
 
 /* ===== 2. 기본 스타일 초기화 (reset) ===== */
@@ -65,4 +71,66 @@ body {
 .price {
   font-weight: 700;
   color: var(--point);
+}
+
+/* ===== 4. 헤더 ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  padding: 0 40px;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  background: linear-gradient(transparent 60%, var(--main) 60%);
+}
+
+.gnb-list {
+  display: flex;
+  gap: 32px;
+}
+
+.gnb-list a {
+  font-weight: 600;
+}
+
+.gnb-list a:hover {
+  color: var(--point);
+}
+
+.dark-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  font-size: 18px;
+}
+
+/* ===== 5. 푸터 ===== */
+.footer {
+  padding: 40px 20px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.footer-brand {
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.copyright {
+  margin-top: 8px;
 }
