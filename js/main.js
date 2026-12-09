@@ -35,3 +35,23 @@ AOS.init({
   duration: 800,
   once: true,
 });
+
+// ===== 모바일 햄버거 메뉴 =====
+// ☰ 버튼을 누르면 메뉴(.gnb)에 open 클래스를 붙였다 뗐다 한다.
+const menuButton = document.querySelector('.menu-btn');
+const gnb = document.querySelector('.gnb');
+
+menuButton.addEventListener('click', () => {
+  const isOpen = gnb.classList.toggle('open');
+  menuButton.textContent = isOpen ? '✕' : '☰';
+  menuButton.setAttribute('aria-expanded', isOpen);
+});
+
+// 메뉴 항목을 누르면 메뉴를 다시 닫는다.
+document.querySelectorAll('.gnb-list a').forEach((link) => {
+  link.addEventListener('click', () => {
+    gnb.classList.remove('open');
+    menuButton.textContent = '☰';
+    menuButton.setAttribute('aria-expanded', false);
+  });
+});
