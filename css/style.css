@@ -373,3 +373,140 @@ html {
   font-size: 14px;
   color: var(--sub);
 }
+
+/* ===== 12. 햄버거 버튼 (PC에서는 숨김) ===== */
+.menu-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+}
+
+/* ===== 13. 반응형: 태블릿 (768px ~ 1023px) ===== */
+@media (max-width: 1023px) {
+  .header {
+    padding: 0 20px;
+  }
+
+  .gnb-list {
+    gap: 20px;
+  }
+
+  .hero {
+    height: 360px;
+  }
+
+  .hero-title {
+    font-size: 40px;
+  }
+
+  .set-item {
+    gap: 32px;
+  }
+}
+
+/* ===== 14. 반응형: 모바일 (~ 767px) ===== */
+@media (max-width: 767px) {
+  /* 헤더: 메뉴를 숨기고 ☰ 버튼으로 연다 */
+  .header {
+    gap: 8px;
+  }
+
+  .dark-toggle {
+    margin-left: auto;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .gnb {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .gnb.open {
+    display: block;
+  }
+
+  .gnb-list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .gnb-list a {
+    display: block;
+    padding: 14px 20px;
+  }
+
+  /* 히어로 */
+  .hero {
+    height: 300px;
+  }
+
+  .hero-title {
+    font-size: 30px;
+  }
+
+  .hero-text {
+    font-size: 16px;
+    padding: 0 40px;
+  }
+
+  /* 섹션 공통 */
+  .shop,
+  .best,
+  .set,
+  .review {
+    padding: 60px 16px;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+
+  /* 용돈별 쇼핑: 카드 4열 → 2열 */
+  .tab-buttons {
+    gap: 8px;
+  }
+
+  .tab-btn {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .product-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .product-card {
+    height: 130px;
+    padding: 16px;
+  }
+
+  .product-card .price {
+    font-size: 20px;
+  }
+
+  /* 세트 추천: 좌우 → 사진 위, 설명 아래 */
+  .set-item,
+  .set-item:nth-of-type(even) {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .set-img {
+    width: 100%;
+  }
+
+  /* 후기: 가로 → 세로 */
+  .review-list {
+    flex-direction: column;
+  }
+}
