@@ -55,3 +55,15 @@ document.querySelectorAll('.gnb-list a').forEach((link) => {
     menuButton.setAttribute('aria-expanded', false);
   });
 });
+
+// ===== 다크모드 =====
+// 🌙 버튼을 누르면 body에 dark 클래스를 붙였다 뗐다 한다.
+// CSS의 body.dark 가 색상 변수 값을 바꿔서 페이지 전체 색이 바뀐다.
+const darkButton = document.querySelector('.dark-toggle');
+
+function toggleDarkMode() {
+  const isDark = document.body.classList.toggle('dark');
+  darkButton.textContent = isDark ? '☀️' : '🌙';
+}
+
+darkButton.addEventListener('click', toggleDarkMode);
