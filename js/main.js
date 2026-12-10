@@ -67,3 +67,32 @@ function toggleDarkMode() {
 }
 
 darkButton.addEventListener('click', toggleDarkMode);
+
+// ===== 상품 상세 모달 =====
+// 카드를 누르면 그 카드의 이름·설명·가격을 모달에 옮겨 담고 open 클래스로 연다.
+const modal = document.querySelector('.modal');
+const modalName = document.querySelector('.modal-name');
+const modalDesc = document.querySelector('.modal-desc');
+const modalPrice = document.querySelector('.modal-price');
+const modalClose = document.querySelector('.modal-close');
+
+document.querySelectorAll('.product-card').forEach((card) => {
+  card.addEventListener('click', () => {
+    modalName.textContent = card.querySelector('.product-name').textContent;
+    modalDesc.textContent = card.dataset.desc;
+    modalPrice.textContent = card.querySelector('.price').textContent;
+    modal.classList.add('open');
+    modalClose.focus();
+  });
+});
+
+// 닫기 버튼, 또는 모달 바깥(어두운 배경)을 누르면 닫는다.
+modalClose.addEventListener('click', () => {
+  modal.classList.remove('open');
+});
+
+modal.addEventListener('click', (event) => {
+  if (event.target === modal) {
+    modal.classList.remove('open');
+  }
+});

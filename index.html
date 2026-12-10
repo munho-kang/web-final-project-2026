@@ -62,22 +62,22 @@
       </div>
 
       <ul class="product-list active">
-        <li><button type="button" class="product-card"><span class="product-name">젤펜 0.5mm</span> <span class="price">900원</span></button></li>
-        <li><button type="button" class="product-card"><span class="product-name">말랑 지우개</span> <span class="price">500원</span></button></li>
-        <li><button type="button" class="product-card"><span class="product-name">15cm 미니 자</span> <span class="price">700원</span></button></li>
-        <li><button type="button" class="product-card"><span class="product-name">파스텔 형광펜</span> <span class="price">800원</span></button></li>
+        <li><button type="button" class="product-card" data-desc="끊김 없이 부드럽게 써지는 0.5mm 젤펜. 필기용으로 딱이에요."><span class="product-name">젤펜 0.5mm</span> <span class="price">900원</span></button></li>
+        <li><button type="button" class="product-card" data-desc="손에 쥐기 좋은 말랑한 지우개. 가루가 잘 뭉쳐서 깔끔해요."><span class="product-name">말랑 지우개</span> <span class="price">500원</span></button></li>
+        <li><button type="button" class="product-card" data-desc="필통에 쏙 들어가는 15cm 투명 자. 밑줄 긋기에 좋아요."><span class="product-name">15cm 미니 자</span> <span class="price">700원</span></button></li>
+        <li><button type="button" class="product-card" data-desc="눈이 편한 파스텔 색 형광펜. 뒷면에 잘 안 비쳐요."><span class="product-name">파스텔 형광펜</span> <span class="price">800원</span></button></li>
       </ul>
       <ul class="product-list">
-        <li><button type="button" class="product-card"><span class="product-name">미니 포스트잇 4종</span> <span class="price">2,500원</span></button></li>
-        <li><button type="button" class="product-card"><span class="product-name">A5 스프링 노트</span> <span class="price">2,000원</span></button></li>
-        <li><button type="button" class="product-card"><span class="product-name">0.5mm 샤프</span> <span class="price">2,800원</span></button></li>
-        <li><button type="button" class="product-card"><span class="product-name">투명 클리어 파일</span> <span class="price">1,500원</span></button></li>
+        <li><button type="button" class="product-card" data-desc="4가지 색 미니 포스트잇. 오답 표시, 책갈피로 쓰기 좋아요."><span class="product-name">미니 포스트잇 4종</span> <span class="price">2,500원</span></button></li>
+        <li><button type="button" class="product-card" data-desc="가방에 넣기 좋은 A5 크기. 스프링이라 완전히 펼쳐져요."><span class="product-name">A5 스프링 노트</span> <span class="price">2,000원</span></button></li>
+        <li><button type="button" class="product-card" data-desc="가볍고 잘 안 부러지는 0.5mm 샤프. 시험용으로 인기예요."><span class="product-name">0.5mm 샤프</span> <span class="price">2,800원</span></button></li>
+        <li><button type="button" class="product-card" data-desc="가정통신문, 시험지를 구김 없이 보관하는 투명 파일."><span class="product-name">투명 클리어 파일</span> <span class="price">1,500원</span></button></li>
       </ul>
       <ul class="product-list">
-        <li><button type="button" class="product-card"><span class="product-name">지퍼 필통</span> <span class="price">4,500원</span></button></li>
-        <li><button type="button" class="product-card"><span class="product-name">형광펜 6색 세트</span> <span class="price">4,000원</span></button></li>
-        <li><button type="button" class="product-card"><span class="product-name">먼슬리 다이어리</span> <span class="price">4,900원</span></button></li>
-        <li><button type="button" class="product-card"><span class="product-name">A4 클립보드</span> <span class="price">3,500원</span></button></li>
+        <li><button type="button" class="product-card" data-desc="펜 20자루가 들어가는 넉넉한 지퍼 필통."><span class="product-name">지퍼 필통</span> <span class="price">4,500원</span></button></li>
+        <li><button type="button" class="product-card" data-desc="과목별로 색을 나눠 쓰기 좋은 형광펜 6색 세트."><span class="product-name">형광펜 6색 세트</span> <span class="price">4,000원</span></button></li>
+        <li><button type="button" class="product-card" data-desc="시험 일정, 수행평가 마감일을 한눈에 보는 월간 다이어리."><span class="product-name">먼슬리 다이어리</span> <span class="price">4,900원</span></button></li>
+        <li><button type="button" class="product-card" data-desc="A4 종이를 단단히 잡아주는 클립보드. 체험학습 때 유용해요."><span class="product-name">A4 클립보드</span> <span class="price">3,500원</span></button></li>
       </ul>
     </section>
 
@@ -139,6 +139,16 @@
     <address class="footer-info">서울특별시 가상구 문구로 12 · 02-123-4567 · hello@yongdon-mungu.example</address>
     <p class="copyright">© 2026 용돈문구. 이 사이트는 수업용 가상 브랜드입니다.</p>
   </footer>
+
+  <!-- 상품 상세 모달: 카드를 누르면 열린다 -->
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div class="modal-box">
+      <h2 id="modal-name" class="modal-name"></h2>
+      <p class="modal-desc"></p>
+      <p class="modal-price price"></p>
+      <button type="button" class="modal-close">닫기</button>
+    </div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>

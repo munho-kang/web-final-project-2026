@@ -374,6 +374,55 @@ html {
   color: var(--sub);
 }
 
+/* ===== 상품 상세 모달 (평소엔 숨기고 open 클래스가 붙으면 보임) ===== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  border-radius: 20px;
+  background-color: var(--card);
+  text-align: center;
+}
+
+.modal-name {
+  margin-bottom: 12px;
+  font-size: 24px;
+}
+
+.modal-desc {
+  margin-bottom: 16px;
+  color: var(--sub);
+  word-break: keep-all;
+}
+
+.modal-price {
+  margin-bottom: 24px;
+  font-size: 28px;
+}
+
+.modal-close {
+  padding: 10px 32px;
+  border-radius: 999px;
+  background-color: var(--main);
+  color: #222222;
+  font-weight: 700;
+}
+
 /* ===== 12. 햄버거 버튼 (PC에서는 숨김) ===== */
 .menu-btn {
   display: none;
