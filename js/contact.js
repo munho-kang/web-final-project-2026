@@ -10,6 +10,15 @@ const modal = document.querySelector('.modal');
 const modalDesc = document.querySelector('.modal-desc');
 const modalClose = document.querySelector('.modal-close');
 
+// ===== 희망 수령일 달력 (Flatpickr) =====
+// 입력칸을 누르면 한국어 달력이 뜨고, 오늘 이전 날짜는 고를 수 없다.
+const datePicker = flatpickr('#date', {
+  locale: 'ko',
+  dateFormat: 'Y-m-d',
+  minDate: 'today',
+  disableMobile: true, // 휴대폰에서도 기본 달력 대신 Flatpickr 달력을 쓴다.
+});
+
 // 글자@글자.글자 모양인지 확인하는 이메일 형식 규칙
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -62,6 +71,7 @@ form.addEventListener('submit', (event) => {
 function closeModal() {
   modal.classList.remove('open');
   form.reset();
+  datePicker.clear(); // 달력에 남은 선택 날짜도 지운다.
 }
 
 modalClose.addEventListener('click', closeModal);
