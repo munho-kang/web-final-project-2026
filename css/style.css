@@ -7,6 +7,7 @@
   --card: #FFFFFF;
   --line: #EFE6CC;
   --sub: #666666;
+  --error: #D93025;
 }
 
 body.dark {
@@ -16,6 +17,8 @@ body.dark {
   --card: #2A2A2A;
   --line: #3A3A3A;
   --sub: #BBBBBB;
+  --error: #FF8A8A;
+  color-scheme: dark;
 }
 
 /* ===== 2. 기본 스타일 초기화 (reset) ===== */
@@ -105,7 +108,8 @@ body {
   font-weight: 600;
 }
 
-.gnb-list a:hover {
+.gnb-list a:hover,
+.gnb-list a[aria-current="page"] {
   color: var(--point);
 }
 
@@ -192,7 +196,8 @@ html {
 .shop,
 .best,
 .set,
-.review {
+.review,
+.contact {
   max-width: 1100px;
   margin: 0 auto;
   padding: 80px 20px;
@@ -374,6 +379,63 @@ html {
   color: var(--sub);
 }
 
+/* ===== 문의하기 폼 ===== */
+.contact-form {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.form-row {
+  margin-bottom: 20px;
+}
+
+.form-row label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.required {
+  color: var(--error);
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-color: var(--card);
+}
+
+.form-row textarea {
+  resize: vertical;
+}
+
+/* 에러가 난 칸은 테두리를 빨갛게 */
+.form-row .invalid {
+  border-color: var(--error);
+}
+
+.error-msg {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--error);
+}
+
+.submit-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border-radius: 999px;
+  background-color: var(--main);
+  color: #222222;
+  font-size: 18px;
+  font-weight: 800;
+}
+
 /* ===== 상품 상세 모달 (평소엔 숨기고 open 클래스가 붙으면 보임) ===== */
 .modal {
   display: none;
@@ -511,7 +573,8 @@ html {
   .shop,
   .best,
   .set,
-  .review {
+  .review,
+  .contact {
     padding: 60px 16px;
   }
 
