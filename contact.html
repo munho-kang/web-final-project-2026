@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="용돈문구 문의하기 - 상품 문의, 학급 단체 주문 문의를 남겨 주세요.">
+  <title>문의하기 | 용돈문구</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="logo">용돈문구</a>
+    <nav class="gnb" aria-label="주 메뉴">
+      <ul class="gnb-list">
+        <li><a href="index.html#shop">용돈별 쇼핑</a></li>
+        <li><a href="index.html#best">베스트</a></li>
+        <li><a href="index.html#set">세트 추천</a></li>
+        <li><a href="index.html#review">후기</a></li>
+        <li><a href="contact.html" aria-current="page">문의하기</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="dark-toggle" aria-label="다크모드 켜기/끄기">🌙</button>
+    <button type="button" class="menu-btn" aria-label="메뉴 열기/닫기" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="contact">
+      <h1 class="section-title">문의하기</h1>
+      <p class="section-desc">상품이 궁금하거나 반 친구들과 함께 살 땐 단체 주문을 문의해 주세요.</p>
+
+      <form class="contact-form" novalidate>
+        <div class="form-row">
+          <label for="name">이름 <span class="required">*</span></label>
+          <input type="text" id="name" name="name" placeholder="홍길동" aria-describedby="name-error">
+          <p class="error-msg" id="name-error"></p>
+        </div>
+
+        <div class="form-row">
+          <label for="email">이메일 <span class="required">*</span></label>
+          <input type="email" id="email" name="email" placeholder="student@example.com" aria-describedby="email-error">
+          <p class="error-msg" id="email-error"></p>
+        </div>
+
+        <div class="form-row">
+          <label for="type">문의 유형 <span class="required">*</span></label>
+          <select id="type" name="type" aria-describedby="type-error">
+            <option value="">선택해 주세요</option>
+            <option value="product">상품 문의</option>
+            <option value="group">단체 주문</option>
+            <option value="etc">기타</option>
+          </select>
+          <p class="error-msg" id="type-error"></p>
+        </div>
+
+        <div class="form-row">
+          <label for="date">희망 수령일</label>
+          <input type="text" id="date" name="date" placeholder="날짜를 골라 주세요">
+        </div>
+
+        <div class="form-row">
+          <label for="message">문의 내용 <span class="required">*</span></label>
+          <textarea id="message" name="message" rows="6" placeholder="예) 2학년 3반 30명이 젤펜을 사려고 해요." aria-describedby="message-error"></textarea>
+          <p class="error-msg" id="message-error"></p>
+        </div>
+
+        <button type="submit" class="submit-btn">문의 보내기</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-brand">용돈문구</p>
+    <address class="footer-info">서울특별시 가상구 문구로 12 · 02-123-4567 · hello@yongdon-mungu.example</address>
+    <p class="copyright">© 2026 용돈문구. 이 사이트는 수업용 가상 브랜드입니다.</p>
+  </footer>
+
+  <!-- 접수 완료 모달: 입력 검사를 통과하면 열린다 -->
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="done-title">
+    <div class="modal-box">
+      <h2 id="done-title" class="modal-name">접수 완료!</h2>
+      <p class="modal-desc"></p>
+      <button type="button" class="modal-close">닫기</button>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+</body>
+</html>
