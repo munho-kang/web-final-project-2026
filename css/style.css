@@ -90,6 +90,11 @@ body {
   border-bottom: 1px solid var(--line);
 }
 
+/* 메인 페이지는 로고를 h1으로 감쌈: flex로 바꿔 h1의 큰 글자 높이가 로고 위치를 밀지 않게 */
+.header h1 {
+  display: flex;
+}
+
 .logo {
   padding: 2px 12px;
   border-radius: 8px;
