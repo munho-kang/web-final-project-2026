@@ -153,3 +153,158 @@
 | 12/11 | 문의하기 페이지 · 폼 검증 · 모달 · 다크모드 마무리 |
 | **12/16(수) 23:59** | **제출 마감** |
 | 12/18 | 코드 리뷰 |
+
+---
+
+## 7. 코드 설명
+
+### 문항 1. JavaScript: 다크모드 토글 흐름
+
+**한 줄 요약**: `.dark-toggle` 버튼 클릭 → `toggleDarkMode` 함수 실행 → `body`에 `dark` 클래스 추가/제거 → CSS 색상 변수 값이 바뀌면서 페이지 전체 색 전환
+
+#### ① 이벤트 연결 — `js/common.js`
+
+두 페이지(`index.html`, `contact.html`)의 헤더에는 같은 버튼이 있고, 두 페이지 모두 `js/common.js`를 연결했다. 그래서 코드 하나로 두 페이지에서 다크모드가 동작한다.
+
+```html
+<button type="button" class="dark-toggle" aria-label="다크모드 켜기/끄기">🌙</button>
+```
+
+```js
+const darkButton = document.querySelector('.dark-toggle');
+```
+
+```js
+darkButton.addEventListener('click', toggleDarkMode);
+```
+
+- `querySelector`로 클래스가 `dark-toggle`인 버튼을 찾아 `darkButton`에 담는다.
+- `addEventListener`로 이 버튼에 `click` 이벤트를 연결한다. 버튼을 누를 때마다 `toggleDarkMode` 함수가 실행된다.
+- `toggleDarkMode` 뒤에 괄호 `()`를 붙이지 않았다. 괄호를 붙이면 클릭하기 전에 함수가 바로 실행되기 때문이다.
+
+#### ② 함수 실행과 클래스 변화 — `js/common.js`
+
+```js
+function toggleDarkMode() {
+  const isDark = document.body.classList.toggle('dark');
+  darkButton.textContent = isDark ? '☀️' : '🌙';
+}
+```
+
+- `document.body.classList.toggle('dark')`는 `body`에 `dark` 클래스가 없으면 추가하고, 있으면 제거한다. 그래서 버튼 하나로 켜기와 끄기를 모두 처리할 수 있다.
+- `toggle`은 클래스를 추가했으면 `true`, 제거했으면 `false`를 돌려준다. 이 값을 `isDark`에 담는다.
+- `isDark`가 `true`면 버튼 그림을 ☀️로, `false`면 🌙로 바꾼다.
+
+JS는 색상을 직접 바꾸지 않고, `body`에 클래스를 붙였다 떼는 일만 한다.
+
+#### ③ 클래스에 따라 색이 바뀌는 원리 — `css/style.css`
+
+`:root`에는 라이트 모드 색을, `body.dark`에는 다크 모드 색을 같은 이름의 CSS 변수로 적어 두었다. (아래는 일부만 옮긴 것)
+
+```css
+:root {
+  --bg: #FFFDF6;
+  --text: #222222;
+}
+
+body.dark {
+  --bg: #1E1E1E;
+  --text: #F2F2F2;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+```
+
+- `body.dark`는 `body`에 `dark` 클래스가 있을 때만 적용되는 선택자다. JS가 붙인 클래스 이름과 CSS 선택자의 이름이 같아서 둘이 연결된다.
+- `dark` 클래스가 붙으면 `--bg`는 `#FFFDF6`에서 `#1E1E1E`로, `--text`는 `#222222`에서 `#F2F2F2`로 바뀐다.
+- 배경색과 글자색을 `var(--bg)`, `var(--text)`로 지정했기 때문에 변수 값만 바뀌어도 화면 색이 함께 바뀐다. 상품 카드(`--card`), 테두리(`--line`), 가격(`--point`)도 같은 방식이다.
+- 버튼을 다시 누르면 `dark` 클래스가 없어져 `:root`의 라이트 모드 색으로 돌아온다.
+
+---
+
+### 문항 2. HTML + CSS: 반응형 영역 설명 — 용돈 세트 추천
+
+메인 페이지의 **용돈 세트 추천** 영역은 PC에서 사진과 설명이 좌우 지그재그로 놓이고, 모바일에서는 위아래로 쌓인다.
+
+#### ① HTML 구조 — `index.html`
+
+```
+section#set.set
+├─ h2.section-title
+├─ article.set-item          ← 첫 번째 세트 (시험기간)
+│  ├─ img.set-img            ← 사진
+│  └─ div.set-text           ← 설명 묶음
+│     ├─ h3.set-title
+│     ├─ p.set-desc
+│     └─ p.price
+└─ article.set-item          ← 두 번째 세트 (새학기), 안쪽 구조는 같음
+```
+
+세트 하나가 `article.set-item`이고, 그 안에 사진(`.set-img`)과 설명(`.set-text`)이 나란히 들어 있다. 두 세트의 HTML 순서는 똑같고, 좌우 위치는 CSS로만 바꾼다.
+
+#### ② PC 기본 스타일 — `css/style.css`
+
+```css
+.set-item {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  margin-top: 48px;
+}
+
+.set-item:nth-of-type(even) {
+  flex-direction: row-reverse;
+}
+
+.set-img {
+  width: 50%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 24px;
+}
+```
+
+- `display: flex`로 사진과 설명을 가로로 놓는다. 첫 번째 세트는 기본 방향인 `row`라서 사진이 왼쪽에 온다.
+- 짝수 번째인 두 번째 세트는 `row-reverse`로 순서를 뒤집어 사진이 오른쪽에 온다. 그래서 지그재그 모양이 된다.
+
+#### ③ 미디어쿼리에서 바뀌는 속성 — `css/style.css`
+
+태블릿에서는 간격만 줄인다.
+
+```css
+@media (max-width: 1023px) {
+  .set-item {
+    gap: 32px;
+  }
+}
+```
+
+모바일에서는 배치 방향과 사진 너비까지 바꾼다.
+
+```css
+@media (max-width: 767px) {
+  .set-item,
+  .set-item:nth-of-type(even) {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .set-img {
+    width: 100%;
+  }
+}
+```
+
+| 속성 | PC (1024px~) | 태블릿 (768~1023px) | 모바일 (~767px) | 화면 변화 |
+|------|------|------|------|------|
+| `.set-item`의 `flex-direction` | 첫 번째 `row`(기본값), 두 번째 `row-reverse` | PC와 같음 | 둘 다 `column` | 좌우 지그재그 → 사진 위, 설명 아래 |
+| `.set-item`의 `gap` | `48px` | `32px` | `20px` | 사진과 설명 사이 간격이 점점 좁아짐 |
+| `.set-img`의 `width` | `50%` | `50%` | `100%` | 사진이 반쪽 너비 → 영역 전체 너비로 커짐 |
+
+#### ④ 이렇게 바꾼 이유
+
+- 모바일은 화면이 좁아서 사진과 설명을 가로로 놓으면 설명 글이 좁은 칸에서 여러 줄로 꺾여 읽기 어렵다. 그래서 `column`으로 세로로 쌓고, 사진은 `100%`로 크게 보여준다.
+- 모바일 규칙에 `.set-item:nth-of-type(even)`도 함께 적었다. 이 선택자는 `.set-item`보다 우선순위가 높아서, `.set-item`만 적으면 두 번째 세트에는 PC의 `row-reverse`가 그대로 남기 때문이다.
