@@ -34,7 +34,7 @@ function showError(input, message) {
   }
 }
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', function (event) {
   event.preventDefault(); // 실제로 전송(새로고침)되지 않게 막는다.
 
   const name = nameInput.value.trim();
@@ -77,7 +77,7 @@ function closeModal() {
 modalClose.addEventListener('click', closeModal);
 
 // 모달 바깥(어두운 배경)을 눌러도 닫는다.
-modal.addEventListener('click', (event) => {
+modal.addEventListener('click', function (event) {
   if (event.target === modal) {
     closeModal();
   }

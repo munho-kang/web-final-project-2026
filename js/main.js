@@ -3,10 +3,10 @@
 const tabButtons = document.querySelectorAll('.tab-btn');
 const productLists = document.querySelectorAll('.product-list');
 
-tabButtons.forEach((button, index) => {
-  button.addEventListener('click', () => {
-    tabButtons.forEach((btn) => btn.classList.remove('active'));
-    productLists.forEach((list) => list.classList.remove('active'));
+tabButtons.forEach(function (button, index) {
+  button.addEventListener('click', function () {
+    tabButtons.forEach(function (btn) { btn.classList.remove('active'); });
+    productLists.forEach(function (list) { list.classList.remove('active'); });
 
     button.classList.add('active');
     productLists[index].classList.add('active');
@@ -44,8 +44,8 @@ const modalDesc = document.querySelector('.modal-desc');
 const modalPrice = document.querySelector('.modal-price');
 const modalClose = document.querySelector('.modal-close');
 
-document.querySelectorAll('.product-card').forEach((card) => {
-  card.addEventListener('click', () => {
+document.querySelectorAll('.product-card').forEach(function (card) {
+  card.addEventListener('click', function () {
     modalName.textContent = card.querySelector('.product-name').textContent;
     modalDesc.textContent = card.dataset.desc;
     modalPrice.textContent = card.querySelector('.price').textContent;
@@ -55,11 +55,11 @@ document.querySelectorAll('.product-card').forEach((card) => {
 });
 
 // 닫기 버튼, 또는 모달 바깥(어두운 배경)을 누르면 닫는다.
-modalClose.addEventListener('click', () => {
+modalClose.addEventListener('click', function () {
   modal.classList.remove('open');
 });
 
-modal.addEventListener('click', (event) => {
+modal.addEventListener('click', function (event) {
   if (event.target === modal) {
     modal.classList.remove('open');
   }

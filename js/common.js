@@ -5,15 +5,15 @@
 const menuButton = document.querySelector('.menu-btn');
 const gnb = document.querySelector('.gnb');
 
-menuButton.addEventListener('click', () => {
+menuButton.addEventListener('click', function () {
   const isOpen = gnb.classList.toggle('open');
   menuButton.textContent = isOpen ? '✕' : '☰';
   menuButton.setAttribute('aria-expanded', isOpen);
 });
 
 // 메뉴 항목을 누르면 메뉴를 다시 닫는다.
-document.querySelectorAll('.gnb-list a').forEach((link) => {
-  link.addEventListener('click', () => {
+document.querySelectorAll('.gnb-list a').forEach(function (link) {
+  link.addEventListener('click', function () {
     gnb.classList.remove('open');
     menuButton.textContent = '☰';
     menuButton.setAttribute('aria-expanded', false);
