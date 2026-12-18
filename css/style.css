@@ -1,0 +1,629 @@
+/* ===== 1. 색상 변수 (다크모드는 body.dark일 때 값만 바꿔 끼움) ===== */
+:root {
+  --bg: #FFFDF6;
+  --text: #222222;
+  --main: #FFC93C;
+  --point: #FF6B6B;
+  --card: #FFFFFF;
+  --line: #EFE6CC;
+  --sub: #666666;
+  --error: #D93025;
+}
+
+body.dark {
+  --bg: #1E1E1E;
+  --text: #F2F2F2;
+  --point: #FF8A8A;
+  --card: #2A2A2A;
+  --line: #3A3A3A;
+  --sub: #BBBBBB;
+  --error: #FF8A8A;
+  color-scheme: dark;
+}
+
+/* ===== 2. 기본 스타일 초기화 (reset) ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+address {
+  font-style: normal;
+}
+
+/* ===== 3. 공통 ===== */
+body {
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.price {
+  font-weight: 700;
+  color: var(--point);
+}
+
+/* ===== 4. 헤더 ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  padding: 0 40px;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+/* 메인 페이지는 로고를 h1으로 감쌈: flex로 바꿔 h1의 큰 글자 높이가 로고 위치를 밀지 않게 */
+.header h1 {
+  display: flex;
+}
+
+.logo {
+  padding: 2px 12px;
+  border-radius: 8px;
+  background-color: var(--main);
+  color: #222222;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.gnb-list {
+  display: flex;
+  gap: 32px;
+}
+
+.gnb-list a {
+  font-weight: 600;
+}
+
+.gnb-list a:hover,
+.gnb-list a[aria-current="page"] {
+  color: var(--point);
+}
+
+.dark-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  font-size: 18px;
+}
+
+/* ===== 5. 푸터 ===== */
+.footer {
+  padding: 40px 20px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.footer-brand {
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.copyright {
+  margin-top: 8px;
+}
+
+/* ===== 6. 히어로 (Swiper 슬라이드) ===== */
+.hero {
+  height: 420px;
+  --swiper-theme-color: #222222;
+}
+
+.hero-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #222222;
+}
+
+.slide-yellow {
+  background-color: #FFE08A;
+}
+
+.slide-pink {
+  background-color: #FFC2C2;
+}
+
+.slide-mint {
+  background-color: #BFEBD9;
+}
+
+.hero-label {
+  margin-bottom: 12px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hero-title {
+  margin-bottom: 12px;
+  font-size: 48px;
+  font-weight: 800;
+}
+
+.hero-text {
+  font-size: 18px;
+}
+
+/* ===== 7. 섹션 공통 ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+.shop,
+.best,
+.set,
+.review,
+.contact {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 20px;
+  scroll-margin-top: 70px;
+}
+
+.section-title {
+  margin-bottom: 12px;
+  font-size: 30px;
+  text-align: center;
+}
+
+.section-desc {
+  margin-bottom: 32px;
+  text-align: center;
+  color: var(--sub);
+}
+
+/* ===== 8. 용돈별 쇼핑 (탭 + 카드 그리드) ===== */
+.tab-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.tab-btn {
+  padding: 10px 24px;
+  border: 2px solid var(--main);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.tab-btn.active {
+  background-color: var(--main);
+  color: #222222;
+}
+
+.product-list {
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.product-list.active {
+  display: grid;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 160px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background-color: var(--card);
+  text-align: left;
+  transition: transform 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+}
+
+.product-name {
+  font-weight: 600;
+}
+
+.product-card .price {
+  font-size: 24px;
+}
+
+/* ===== 9. 베스트 TOP 5 (순위 리스트) ===== */
+.best-list {
+  max-width: 640px;
+  margin: 32px auto 0;
+  counter-reset: rank;
+}
+
+.best-list li {
+  display: flex;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px dashed var(--line);
+  counter-increment: rank;
+}
+
+.best-list li::before {
+  content: counter(rank);
+  width: 40px;
+  height: 40px;
+  margin-right: 16px;
+  border-radius: 50%;
+  background-color: var(--line);
+  font-weight: 800;
+  line-height: 40px;
+  text-align: center;
+}
+
+.best-list li:nth-child(-n+3)::before {
+  background-color: var(--main);
+  color: #222222;
+}
+
+.best-name {
+  flex: 1;
+  font-size: 18px;
+}
+
+/* ===== 10. 용돈 세트 추천 (지그재그) ===== */
+.set-item {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  margin-top: 48px;
+}
+
+.set-item:nth-of-type(even) {
+  flex-direction: row-reverse;
+}
+
+.set-img {
+  width: 50%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+.set-title {
+  margin-bottom: 12px;
+  font-size: 24px;
+}
+
+.set-desc {
+  margin-bottom: 16px;
+  color: var(--sub);
+}
+
+.set-text .price {
+  font-size: 28px;
+}
+
+/* ===== 11. 학생 후기 (말풍선) ===== */
+.review-list {
+  display: flex;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.review-item {
+  flex: 1;
+}
+
+.review-text {
+  position: relative;
+  margin-bottom: 20px;
+  padding: 24px;
+  border-radius: 20px;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.review-text::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 32px;
+  border-top: 12px solid var(--card);
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+}
+
+.review-name {
+  padding-left: 24px;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+/* ===== 문의하기 폼 ===== */
+.contact-form {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.form-row {
+  margin-bottom: 20px;
+}
+
+.form-row label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.required {
+  color: var(--error);
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-color: var(--card);
+}
+
+.form-row textarea {
+  resize: vertical;
+}
+
+/* 에러가 난 칸은 테두리를 빨갛게 */
+.form-row .invalid {
+  border-color: var(--error);
+}
+
+.error-msg {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--error);
+}
+
+.submit-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border-radius: 999px;
+  background-color: var(--main);
+  color: #222222;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* ===== 상품 상세 모달 (평소엔 숨기고 open 클래스가 붙으면 보임) ===== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  border-radius: 20px;
+  background-color: var(--card);
+  text-align: center;
+}
+
+.modal-name {
+  margin-bottom: 12px;
+  font-size: 24px;
+}
+
+.modal-desc {
+  margin-bottom: 16px;
+  color: var(--sub);
+  word-break: keep-all;
+}
+
+.modal-price {
+  margin-bottom: 24px;
+  font-size: 28px;
+}
+
+.modal-close {
+  padding: 10px 32px;
+  border-radius: 999px;
+  background-color: var(--main);
+  color: #222222;
+  font-weight: 700;
+}
+
+/* ===== 12. 햄버거 버튼 (PC에서는 숨김) ===== */
+.menu-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+}
+
+/* ===== 13. 반응형: 태블릿 (768px ~ 1023px) ===== */
+@media (max-width: 1023px) {
+  .header {
+    padding: 0 20px;
+  }
+
+  .gnb-list {
+    gap: 20px;
+  }
+
+  .hero {
+    height: 360px;
+  }
+
+  .hero-title {
+    font-size: 40px;
+  }
+
+  .set-item {
+    gap: 32px;
+  }
+}
+
+/* ===== 14. 반응형: 모바일 (~ 767px) ===== */
+@media (max-width: 767px) {
+  /* 헤더: 메뉴를 숨기고 ☰ 버튼으로 연다 */
+  .header {
+    gap: 8px;
+  }
+
+  .dark-toggle {
+    margin-left: auto;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .gnb {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .gnb.open {
+    display: block;
+  }
+
+  .gnb-list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .gnb-list a {
+    display: block;
+    padding: 14px 20px;
+  }
+
+  /* 히어로 */
+  .hero {
+    height: 300px;
+  }
+
+  .hero-title {
+    font-size: 30px;
+  }
+
+  .hero-text {
+    font-size: 16px;
+    padding: 0 40px;
+  }
+
+  /* 섹션 공통 */
+  .shop,
+  .best,
+  .set,
+  .review,
+  .contact {
+    padding: 60px 16px;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+
+  /* 용돈별 쇼핑: 카드 4열 → 2열 */
+  .tab-buttons {
+    gap: 8px;
+  }
+
+  .tab-btn {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .product-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .product-card {
+    height: 130px;
+    padding: 16px;
+  }
+
+  .product-card .price {
+    font-size: 20px;
+  }
+
+  /* 세트 추천: 좌우 → 사진 위, 설명 아래 */
+  .set-item,
+  .set-item:nth-of-type(even) {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .set-img {
+    width: 100%;
+  }
+
+  /* 후기: 가로 → 세로 */
+  .review-list {
+    flex-direction: column;
+  }
+}
